@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Мой первый хакерский сайт</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #38bdf8;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px 0;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 20px #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+        }
+
+        button {
+            background-color: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 0 15px #38bdf8;
+            transition: 0.2s;
+            margin-bottom: 15px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px #38bdf8;
+        }
+
+        #counter {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        .trainer-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #38bdf8;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        #wordDisplay {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #38bdf8;
+        }
+
+        #wordInput {
+            background: #0f172a;
+            border: 2px solid #94a3b8;
+            color: #f1f5f9;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            border-radius: 6px;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        #wordInput:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px #38bdf8;
+        }
+
+        .contacts-box {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px; 
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .social-btn {
+            text-decoration: none; 
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .tg {
+            background-color: #229ED9;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(34, 158, 217, 0.4);
+        }
+
+        .vk {
+            background-color: #0077FF;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(0, 119, 255, 0.4);
+        }
+
+        .yt {
+            background-color: #FF0000;
+            color: #fff;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed #38bdf8;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            margin-bottom: 25px;
+            width: 300px;
+            text-align: center;
+        }
+
+        .form-box h2 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        #orderForm {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-box input {
+            background: #1e293b;
+            border: 1px solid #475569;
+            color: #fff;
+            padding: 12px;
+            border-radius: 6px;
+            outline: none;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-box input:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
+        }
+
+        #formMessage {
+            margin-top: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px); 
+            display: none; 
+            justify-content: center;
+            align-items: center;
+            z-index: 999; 
+        }
+
+        .modal-box {
+            background: #1e293b;
+            border: 2px solid #38bdf8;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .modal-box h3 {
+            margin-top: 0;
+            color: #4ade80; 
+            font-size: 1.8rem;
+        }
+
+        .modal-box p {
+            color: #f1f5f9;
+            margin-bottom: 20px;
+        }
+
+        #closeModalBtn {
+            background: #4ade80;
+            color: #0f172a;
+            box-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+            margin-bottom: 0; 
+        }
+        
+        #closeModalBtn:hover {
+            box-shadow: 0 0 20px #4ade80;
+        }
+
+        body.light-theme {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        body.light-theme h1, body.light-theme #counter, body.light-theme .form-box h2, body.light-theme .contacts-box p {
+            color: #0f172a;
+            text-shadow: none;
+        }
+
+        body.light-theme p {
+            color: #475569;
+        }
+
+        body.light-theme button {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            box-shadow: 0 0 15px rgba(15, 23, 42, 0.3);
+        }
+
+        body.light-theme .trainer-box {
+            background: #ffffff;
+            border-color: #0f172a;
+            box-shadow: 0 0 20px rgba(15, 23, 42, 0.1);
+        }
+
+        body.light-theme #wordDisplay {
+            color: #0f172a;
+        }
+
+        body.light-theme #wordInput {
+            background: #ffffff;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme #wordInput:focus {
+            border-color: #0f172a;
+            box-shadow: 0 0 10px rgba(15, 23, 42, 0.2);
+        }
+
+        body.light-theme .form-box {
+            background: #ffffff;
+            border-color: #0f172a;
+        }
+
+        body.light-theme .form-box input {
+            background: #ffffff;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        body.light-theme .modal-box {
+            background: #ffffff;
+            border-color: #0f172a;
+        }
+
+        body.light-theme .modal-box p {
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>Привет! Это мой первый сайт</h1>
+    <p>Я пишу этот код руками, чтобы потестить свою клаву</p>
+
+    <div class="trainer-box">
+        <div id="wordDisplay">function</div>
+        <input type="text" id="wordInput" placeholder="Печатай слово сюда..." autocomplete="off">
+    </div>
+
+    <button id="clickBtn">Кликни меня!</button>
+    <div id="counter">Кликов: 0</div>
+    <button id="themeBtn">Сменить тему</button>
+
+    <div class="form-box">
+        <h2>Оставить заявку</h2>
+        <form id="orderForm">
+            <input type="text" id="userName" placeholder="Ваше имя" required autocomplete="off">
+            <input type="text" id="userTg" placeholder="Ваш Telegram (@username)" required autocomplete="off">
+            <button type="submit" id="submitBtn">Отправить боссу</button>
+        </form>
+        <div id="formMessage"></div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <h3>Успешно!</h3>
+            <p id="modalMessage">Заявка принята.</p>
+            <button id="closeModalBtn">Отлично</button>
+        </div>
+    </div>
+
+    <div class="contacts-box">
+        <p>Связаться со мной:</p>
+        <div class="social-links">
+            <a href="https://t.me" target="_blank" class="social-btn tg">Telegram</a>
+            <a href="https://vk.com" target="_blank" class="social-btn vk">ВКонтакте</a>
+            <a href="https://youtube.com" target="_blank" class="social-btn yt">YouTube</a>
+        </div>
+    </div>
+    
+    <script>
+        let count = 0;
+        const button = document.getElementById('clickBtn');
+        const counterDisplay = document.getElementById('counter');
+
+        button.addEventListener('click', () => {
+            count = count + 1;
+            counterDisplay.innerText = 'Кликов: ' + count;
+        });
+
+        const themeButton = document.getElementById('themeBtn');
+        themeButton.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+        });
+
+        const words = ['function', 'const', 'document', 'addEventListener', 'getElementById', 'let', 'return', 'console.log'];
+        const wordDisplay = document.getElementById('wordDisplay');
+        const wordInput = document.getElementById('wordInput');
+
+        wordInput.addEventListener('input', () => {
+            if (wordInput.value === wordDisplay.innerText) {
+                wordInput.value = '';
+                const randomIndex = Math.floor(Math.random() * words.length);
+                wordDisplay.innerText = words[randomIndex];
+            }
+        });
+
+        const orderForm = document.getElementById('orderForm');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalMessage = document.getElementById('modalMessage');
+
+        orderForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const name = document.getElementById('userName').value;
+            const telegram = document.getElementById('userTg').value;
+            modalMessage.innerText = `Спасибо, ${name}! Босс свяжется с вами в Telegram (${telegram}).`;
+            modalOverlay.style.display = 'flex';
+            orderForm.reset();
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modalOverlay.style.display = 'none';
+        });
+
+        modalOverlay.addEventListener('click', (event) => {
+            if (event.target === modalOverlay) {
+                modalOverlay.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
